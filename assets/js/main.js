@@ -225,7 +225,7 @@ function initOccasionPicker() {
         }
         if (ctaBtn) {
           ctaBtn.textContent = data.cta;
-          ctaBtn.href = `#enquire`;
+          ctaBtn.href = `#enquiry-form`;
         }
         if (occasionSelect) {
           occasionSelect.value = data.formValue;

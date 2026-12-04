@@ -2293,7 +2293,21 @@ button, input, select, textarea {
   border-left: 3px solid var(--color-sun);
 }
 
-/* Form Panel */
+/* Form Panel & Sticky Header Scroll Offsets */
+#enquire,
+.enquiry-form-panel,
+#enquiry-form {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 768px) {
+  #enquire,
+  .enquiry-form-panel,
+  #enquiry-form {
+    scroll-margin-top: 110px;
+  }
+}
+
 .enquiry-form-panel {
   padding: clamp(36px, 5vw, 56px);
   background: var(--color-surface-white);
