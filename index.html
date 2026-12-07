@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=6.6">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -280,7 +280,7 @@
               <li><span class="spec-check">✓</span> Dedicated bridal suite in The Converted Church</li>
               <li><span class="spec-check">✓</span> Catered 2-course dinner & communal courtyard festoons</li>
             </ul>
-            <a href="#enquire" class="audience-link-arrow">Message us for your gathering →</a>
+            <a href="#enquire" class="audience-link-arrow" data-occasion="hens">Message us for your gathering →</a>
           </div>
         </div>
 
@@ -300,7 +300,7 @@
               <li><span class="spec-check">✓</span> Evening courtyard campfire & festoon dining</li>
               <li><span class="spec-check">✓</span> Fully equipped communal catering kitchen & great social hall</li>
             </ul>
-            <a href="#enquire" class="audience-link-arrow">Message us for your gathering →</a>
+            <a href="#enquire" class="audience-link-arrow" data-occasion="birthdays">Message us for your gathering →</a>
           </div>
         </div>
 
@@ -320,7 +320,7 @@
               <li><span class="spec-check">✓</span> Independent stone cottages & timber cabins for each family</li>
               <li><span class="spec-check">✓</span> Large communal dining hall for multi-generation dinners</li>
             </ul>
-            <a href="#enquire" class="audience-link-arrow">Message us for your gathering →</a>
+            <a href="#enquire" class="audience-link-arrow" data-occasion="family">Message us for your gathering →</a>
           </div>
         </div>
 
@@ -340,7 +340,7 @@
               <li><span class="spec-check">✓</span> Walled garden marquee lawn for 60 to 80 guests</li>
               <li><span class="spec-check">✓</span> Style your way: bring your own marquee, caterers & music</li>
             </ul>
-            <a href="#enquire" class="audience-link-arrow">Message us for your gathering →</a>
+            <a href="#enquire" class="audience-link-arrow" data-occasion="wedding">Message us for your gathering →</a>
           </div>
         </div>
 
@@ -360,7 +360,7 @@
               <li><span class="spec-check">✓</span> Large presentation social hall & breakout workshop spaces</li>
               <li><span class="spec-check">✓</span> Flexible self-catering or local private chef arrangements</li>
             </ul>
-            <a href="#enquire" class="audience-link-arrow">Message us for your gathering →</a>
+            <a href="#enquire" class="audience-link-arrow" data-occasion="team">Message us for your gathering →</a>
           </div>
         </div>
 
@@ -1755,97 +1755,26 @@
           </div>
         </div>
 
-        <!-- Right Panel: Enquiry Form -->
-        <div class="enquiry-form-panel">
-          <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="website_url" novalidate>
-            <input type="hidden" name="form-name" value="enquiry">
-            
-            <!-- Invisible Bot Honeypot Field -->
-            <input type="text" name="website_url" class="hp-trap-field" tabindex="-1" autocomplete="off">
-
-            <div class="form-grid">
-              
-              <!-- Full Name -->
-              <div>
-                <label for="full-name" class="form-label">Your Name *</label>
-                <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. Sarah Conroy" required>
-              </div>
-
-              <!-- Email -->
-              <div>
-                <label for="email" class="form-label">Email Address *</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required>
-              </div>
-
-              <!-- Phone -->
-              <div>
-                <label for="phone" class="form-label">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 087 123 4567" required>
-              </div>
-
-              <!-- Occasion -->
-              <div>
-                <label for="occasion-select" class="form-label">Occasion *</label>
-                <select id="occasion-select" name="occasion" class="form-select" required>
-                  <option value="hens" selected>Hen Party</option>
-                  <option value="birthdays">Birthday & Celebration</option>
-                  <option value="family">Family Getaway</option>
-                  <option value="wedding">Intimate Wedding</option>
-                  <option value="team">Team Retreat / Getaway</option>
-                  <option value="other">Other Gathering</option>
-                </select>
-              </div>
-
-              <!-- Preferred Dates (Optional) -->
-              <div>
-                <label for="dates" class="form-label">When are you thinking of gathering? (Optional)</label>
-                <input type="text" id="dates" name="dates" class="form-input" placeholder="e.g. Summer 2026 / Flexible / Autumn weekend">
-              </div>
-
-              <!-- Group Size with Friendly min-15 notice -->
-              <div>
-                <label for="group-size" class="form-label">Estimated Guest Count *</label>
-                <input type="number" id="group-size" name="group_size" class="form-input" min="1" max="80" placeholder="e.g. 22" required>
-                <div class="group-size-notice" id="group-size-notice">
-                  ℹ️ Note: Minimum booking is 15 guests (sleeps 33–34). Smaller groups are welcome to enquire, but date availability may be limited.
-                </div>
-              </div>
-
-              <!-- Message -->
-              <div class="form-group-full">
-                <label for="message" class="form-label">Tell us about your gathering</label>
-                <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gathering, estimated guest count, or any package questions..."></textarea>
-              </div>
-
-              <!-- Human Security Verification Challenge -->
-              <div class="form-group-full">
-                <div class="human-check-box">
-                  <label for="human-check" class="human-check-label">
-                    <span>🛡️ Human Security Check: What is <strong>4 + 3</strong>?</span>
-                  </label>
-                  <input type="text" id="human-check" name="human_check" class="form-input" placeholder="Enter number" style="max-width: 140px; text-align: center;" required>
-                </div>
-              </div>
-
-              <!-- Submit -->
-              <div class="form-group-full form-submit-row">
-                <button type="submit" class="btn-sun" style="width: 100%;">
-                  <span>Message Us For Your Gathering</span>
-                </button>
-                <p class="form-privacy-note">
-                  🔒 We respect your privacy. Kathleen & Joe will reply to your message directly.
-                </p>
-              </div>
-
-            </div>
-          </form>
-
-          <!-- Success Alert Message -->
-          <div class="form-success-banner" id="form-success-banner" role="alert">
-            <h4>Thank you! Your message has been sent.</h4>
-            <p>Kathleen and Joe will review your gathering details and reply to you directly within 24 hours.</p>
+        <!-- Right Panel: Direct Modal Enquiry Trigger -->
+        <div class="enquiry-form-panel enquiry-cta-panel">
+          <div class="enquiry-cta-box">
+            <span class="section-tag">DIRECT HOST MESSAGE</span>
+            <h3 class="enquiry-cta-heading">Ready to check dates or ask a question?</h3>
+            <p class="enquiry-cta-copy">
+              Send your gathering details in under a minute. Whether you're planning a hen weekend, milestone birthday, family reunion, or intimate marquee wedding, Kathleen and Joe reply directly.
+            </p>
+            <ul class="enquiry-cta-highlights">
+              <li><span class="spec-check">✓</span> 100% exclusive estate run — sleeps 33–34 (min 15 guests)</li>
+              <li><span class="spec-check">✓</span> Direct reply from hosts Kathleen &amp; Joe within 24 hours</li>
+              <li><span class="spec-check">✓</span> Flexible weekend dates, room splits &amp; package guidance</li>
+            </ul>
+            <button type="button" class="btn-sun enquiry-panel-trigger" data-open-enquiry>
+              <span>Message Us About Your Gathering</span>
+            </button>
+            <p class="form-privacy-note" style="text-align: left; margin-top: 12px;">
+              🔒 Zero obligation. Your enquiry goes straight to the estate hosts.
+            </p>
           </div>
-
         </div>
 
       </div>
@@ -1932,7 +1861,101 @@
     </a>
   </div>
 
+  <!-- ========================================================================
+       ENQUIRY POPUP MODAL (BLURRED BACKDROP — DESKTOP & MOBILE)
+       ======================================================================== -->
+  <div id="enquiry-modal" class="enquiry-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title" aria-hidden="true">
+    <div class="enquiry-modal-card">
+      <button type="button" class="enquiry-modal-close" id="enquiry-modal-close" aria-label="Close enquiry modal">&times;</button>
+
+      <div class="enquiry-modal-header">
+        <span class="section-tag">DIRECT HOST ENQUIRY</span>
+        <h2 class="enquiry-modal-title" id="enquiry-modal-title">Tell us about your gathering</h2>
+        <p class="enquiry-modal-subtitle">Kathleen &amp; Joe will reply directly with availability, floor plans, and pricing.</p>
+      </div>
+
+      <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="website_url" novalidate>
+        <input type="hidden" name="form-name" value="enquiry">
+
+        <!-- Invisible Bot Honeypot Field -->
+        <input type="text" name="website_url" class="hp-trap-field" tabindex="-1" autocomplete="off">
+
+        <div class="form-grid">
+
+          <!-- Full Name -->
+          <div>
+            <label for="full-name" class="form-label">Your Name *</label>
+            <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. Sarah Conroy" required>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label for="phone" class="form-label">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 087 123 4567" required>
+          </div>
+
+          <!-- Occasion -->
+          <div>
+            <label for="occasion-select" class="form-label">Occasion *</label>
+            <select id="occasion-select" name="occasion" class="form-select" required>
+              <option value="hens" selected>Hen Party</option>
+              <option value="birthdays">Birthday & Celebration</option>
+              <option value="family">Family Getaway</option>
+              <option value="wedding">Intimate Wedding</option>
+              <option value="team">Team Retreat / Getaway</option>
+              <option value="other">Other Gathering</option>
+            </select>
+          </div>
+
+          <!-- Preferred Dates (Optional) -->
+          <div>
+            <label for="dates" class="form-label">When are you thinking of gathering? (Optional)</label>
+            <input type="text" id="dates" name="dates" class="form-input" placeholder="e.g. Summer 2026 / Flexible / Autumn weekend">
+          </div>
+
+          <!-- Group Size with Friendly min-15 notice -->
+          <div>
+            <label for="group-size" class="form-label">Estimated Guest Count *</label>
+            <input type="number" id="group-size" name="group_size" class="form-input" min="1" max="80" placeholder="e.g. 22" required>
+            <div class="group-size-notice" id="group-size-notice">
+              ℹ️ Note: Minimum booking is 15 guests (sleeps 33–34). Smaller groups are welcome to enquire, but date availability may be limited.
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group-full">
+            <label for="message" class="form-label">Tell us about your gathering</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gathering, estimated guest count, or any package questions..."></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-group-full form-submit-row">
+            <button type="submit" class="btn-sun" style="width: 100%;">
+              <span>Message Us For Your Gathering</span>
+            </button>
+            <p class="form-privacy-note">
+              🔒 We respect your privacy. Kathleen &amp; Joe will reply to your message directly.
+            </p>
+          </div>
+
+        </div>
+      </form>
+
+      <!-- Success Alert Message -->
+      <div class="form-success-banner" id="form-success-banner" role="alert">
+        <h4>Thank you! Your message has been sent.</h4>
+        <p>Kathleen and Joe will review your gathering details and reply to you directly within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Main JavaScript Controller -->
-  <script src="assets/js/main.js?v=6.5"></script>
+  <script src="assets/js/main.js?v=6.6"></script>
 </body>
 </html>

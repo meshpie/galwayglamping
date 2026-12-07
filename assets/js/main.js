@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initOccasionPicker();
   initStaysCarousel();
+  initEnquiryModal();
   initEnquiryForm();
   initEstateGallery();
   initLuxuryHeroCheckin();
@@ -263,8 +264,74 @@ function initStaysCarousel() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Spam-Hardened Booking Enquiry Form (Brian & Aksara Compliant)
+   4. Enquiry Modal Dialog & Spam-Hardened Booking Enquiry Form
    -------------------------------------------------------------------------- */
+function initEnquiryModal() {
+  const modal = document.getElementById('enquiry-modal');
+  const closeBtn = document.getElementById('enquiry-modal-close');
+  const occasionSelect = document.getElementById('occasion-select');
+  const nameInput = document.getElementById('full-name');
+  const successBanner = document.getElementById('form-success-banner');
+  const mobileBtn = document.querySelector('.mobile-menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (!modal) return;
+
+  function openModal(triggerEl) {
+    if (mobileBtn && navLinks && navLinks.classList.contains('is-open')) {
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    }
+
+    if (triggerEl && triggerEl.dataset && triggerEl.dataset.occasion && occasionSelect) {
+      occasionSelect.value = triggerEl.dataset.occasion;
+    }
+
+    if (successBanner) {
+      successBanner.classList.remove('is-active');
+      successBanner.style.display = '';
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (nameInput && window.innerWidth > 768) {
+      requestAnimationFrame(() => nameInput.focus());
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  const triggers = document.querySelectorAll('a[href="#enquire"], a[href="#enquiry-form"], [data-open-enquiry]');
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(trigger);
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+}
+
 function initEnquiryForm() {
   const form = document.getElementById('enquiry-form');
   if (!form) return;
@@ -274,7 +341,6 @@ function initEnquiryForm() {
   const emailInput = document.getElementById('email');
   const groupInput = document.getElementById('group-size');
   const groupNotice = document.getElementById('group-size-notice');
-  const humanCheckInput = document.getElementById('human-check') || document.getElementById('human_check');
   const successBanner = document.getElementById('form-success-banner');
   const submitBtn = form.querySelector('button[type="submit"]');
   const pageLoadTime = Date.now();
@@ -302,7 +368,7 @@ function initEnquiryForm() {
   }
 
   // 3. Clear inline error styling on typing
-  [nameInput, emailInput, phoneInput, humanCheckInput].forEach(inp => {
+  [nameInput, emailInput, phoneInput].forEach(inp => {
     if (inp) {
       inp.addEventListener('input', () => {
         inp.classList.remove('is-invalid');
@@ -310,7 +376,7 @@ function initEnquiryForm() {
     }
   });
 
-  // 4. Form Submission with Multi-Layer Anti-Spam & Real Backend Dispatch
+  // 4. Form Submission with Background Anti-Spam & Dual Delivery (Netlify Forms + FormSubmit)
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -358,17 +424,6 @@ function initEnquiryForm() {
       }
     }
 
-    // Layer 4: Human Anti-Bot Math Challenge (4 + 3 = 7)
-    if (humanCheckInput) {
-      const ans = humanCheckInput.value.trim();
-      if (ans !== '7') {
-        humanCheckInput.classList.add('is-invalid');
-        humanCheckInput.focus();
-        alert('Security check: Please enter the correct sum for 4 + 3 (enter 7).');
-        return;
-      }
-    }
-
     // Layer 3: Link-stuffer regex check in message
     const messageField = document.getElementById('message');
     if (messageField) {
@@ -405,7 +460,7 @@ function initEnquiryForm() {
     };
 
     try {
-      const [netlifyResult] = await Promise.allSettled([
+      const [netlifyResult, formSubmitResult] = await Promise.allSettled([
         fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -418,8 +473,16 @@ function initEnquiryForm() {
             'Accept': 'application/json'
           },
           body: JSON.stringify(formSubmitPayload)
+        }).then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          console.log('FormSubmit response:', res.status, data);
+          return data;
         })
       ]);
+
+      if (formSubmitResult.status === 'rejected') {
+        console.warn('FormSubmit request failed:', formSubmitResult.reason);
+      }
 
       if (netlifyResult.status === 'fulfilled' && netlifyResult.value.ok) {
         showSuccessState(form, successBanner);
@@ -456,10 +519,14 @@ function showSuccessState(form, banner) {
    -------------------------------------------------------------------------- */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    const targetId = anchor.getAttribute('href');
+    if (targetId === '#enquire' || targetId === '#enquiry-form' || anchor.hasAttribute('data-open-enquiry')) {
+      return;
+    }
     anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || !targetId.startsWith('#')) return;
-      const targetEl = document.querySelector(targetId);
+      const href = this.getAttribute('href');
+      if (href === '#' || !href.startsWith('#')) return;
+      const targetEl = document.querySelector(href);
       if (targetEl) {
         e.preventDefault();
         targetEl.scrollIntoView({

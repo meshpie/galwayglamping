@@ -2313,6 +2313,174 @@ button, input, select, textarea {
   background: var(--color-surface-white);
 }
 
+.enquiry-cta-panel {
+  display: flex;
+  align-items: center;
+}
+
+.enquiry-cta-box {
+  width: 100%;
+}
+
+.enquiry-cta-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+  color: var(--color-plum);
+  margin: 8px 0 14px;
+  line-height: 1.2;
+}
+
+.enquiry-cta-copy {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.enquiry-cta-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enquiry-cta-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.enquiry-panel-trigger {
+  width: 100%;
+}
+
+/* Blurred-Backdrop Enquiry Modal (PC & Mobile) */
+#enquiry-modal,
+.enquiry-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(24, 10, 28, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#enquiry-modal.is-open,
+.enquiry-modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.enquiry-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 32px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.enquiry-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(58, 24, 56, 0.16);
+  background: #FFF9F6;
+  color: var(--color-plum);
+  font-size: 1.55rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+  z-index: 2;
+}
+
+.enquiry-modal-close:hover {
+  background: var(--color-plum);
+  color: #fff;
+  transform: scale(1.04);
+}
+
+.enquiry-modal-header {
+  padding-right: 44px;
+  margin-bottom: 20px;
+}
+
+.enquiry-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  color: var(--color-plum);
+  margin: 6px 0 6px;
+  line-height: 1.15;
+}
+
+.enquiry-modal-subtitle {
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .enquiry-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 22px 18px;
+  }
+
+  .enquiry-modal-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .enquiry-modal-card .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .enquiry-modal-card .form-input,
+  .enquiry-modal-card .form-select,
+  .enquiry-modal-card .form-textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .enquiry-modal-card .form-submit-row {
+    margin-top: 14px;
+  }
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
