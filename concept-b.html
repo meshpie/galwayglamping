@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=6.8">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -1868,94 +1868,112 @@
     <div class="enquiry-modal-card">
       <button type="button" class="enquiry-modal-close" id="enquiry-modal-close" aria-label="Close enquiry modal">&times;</button>
 
-      <div class="enquiry-modal-header">
-        <span class="section-tag">DIRECT HOST ENQUIRY</span>
-        <h2 class="enquiry-modal-title" id="enquiry-modal-title">Tell us about your gathering</h2>
-        <p class="enquiry-modal-subtitle">Kathleen &amp; Joe will reply directly with availability, floor plans, and pricing.</p>
+      <div id="enquiry-form-view">
+        <div class="enquiry-modal-header">
+          <span class="section-tag">DIRECT HOST ENQUIRY</span>
+          <h2 class="enquiry-modal-title" id="enquiry-modal-title">Tell us about your gathering</h2>
+          <p class="enquiry-modal-subtitle">Kathleen &amp; Joe will reply directly with availability, floor plans, and pricing.</p>
+        </div>
+
+        <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="website_url" novalidate>
+          <input type="hidden" name="form-name" value="enquiry">
+
+          <!-- Invisible Bot Honeypot Field -->
+          <input type="text" name="website_url" class="hp-trap-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-grid">
+
+            <!-- Full Name -->
+            <div>
+              <label for="full-name" class="form-label">Your Name *</label>
+              <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. Sarah Conroy" required>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="form-label">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="phone" class="form-label">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 087 123 4567" required>
+            </div>
+
+            <!-- Occasion -->
+            <div>
+              <label for="occasion-select" class="form-label">Occasion *</label>
+              <select id="occasion-select" name="occasion" class="form-select" required>
+                <option value="hens" selected>Hen Party</option>
+                <option value="birthdays">Birthday & Celebration</option>
+                <option value="family">Family Getaway</option>
+                <option value="wedding">Intimate Wedding</option>
+                <option value="team">Team Retreat / Getaway</option>
+                <option value="other">Other Gathering</option>
+              </select>
+            </div>
+
+            <!-- Preferred Dates (Optional) -->
+            <div>
+              <label for="dates" class="form-label">When are you thinking of gathering? (Optional)</label>
+              <input type="text" id="dates" name="dates" class="form-input" placeholder="e.g. Summer 2026 / Flexible / Autumn weekend">
+            </div>
+
+            <!-- Group Size with Friendly min-15 notice -->
+            <div>
+              <label for="group-size" class="form-label">Estimated Guest Count *</label>
+              <input type="number" id="group-size" name="group_size" class="form-input" min="1" max="80" placeholder="e.g. 22" required>
+              <div class="group-size-notice" id="group-size-notice">
+                ℹ️ Note: Minimum booking is 15 guests (sleeps 33–34). Smaller groups are welcome to enquire, but date availability may be limited.
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group-full">
+              <label for="message" class="form-label">Tell us about your gathering</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gathering, estimated guest count, or any package questions..."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group-full form-submit-row">
+              <button type="submit" class="btn-sun" style="width: 100%;">
+                <span>Message Us For Your Gathering</span>
+              </button>
+              <p class="form-privacy-note">
+                🔒 We respect your privacy. Kathleen &amp; Joe will reply to your message directly.
+              </p>
+            </div>
+
+          </div>
+        </form>
       </div>
 
-      <form id="enquiry-form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="website_url" novalidate>
-        <input type="hidden" name="form-name" value="enquiry">
-
-        <!-- Invisible Bot Honeypot Field -->
-        <input type="text" name="website_url" class="hp-trap-field" tabindex="-1" autocomplete="off">
-
-        <div class="form-grid">
-
-          <!-- Full Name -->
-          <div>
-            <label for="full-name" class="form-label">Your Name *</label>
-            <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. Sarah Conroy" required>
-          </div>
-
-          <!-- Email -->
-          <div>
-            <label for="email" class="form-label">Email Address *</label>
-            <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@example.com" required>
-          </div>
-
-          <!-- Phone -->
-          <div>
-            <label for="phone" class="form-label">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 087 123 4567" required>
-          </div>
-
-          <!-- Occasion -->
-          <div>
-            <label for="occasion-select" class="form-label">Occasion *</label>
-            <select id="occasion-select" name="occasion" class="form-select" required>
-              <option value="hens" selected>Hen Party</option>
-              <option value="birthdays">Birthday & Celebration</option>
-              <option value="family">Family Getaway</option>
-              <option value="wedding">Intimate Wedding</option>
-              <option value="team">Team Retreat / Getaway</option>
-              <option value="other">Other Gathering</option>
-            </select>
-          </div>
-
-          <!-- Preferred Dates (Optional) -->
-          <div>
-            <label for="dates" class="form-label">When are you thinking of gathering? (Optional)</label>
-            <input type="text" id="dates" name="dates" class="form-input" placeholder="e.g. Summer 2026 / Flexible / Autumn weekend">
-          </div>
-
-          <!-- Group Size with Friendly min-15 notice -->
-          <div>
-            <label for="group-size" class="form-label">Estimated Guest Count *</label>
-            <input type="number" id="group-size" name="group_size" class="form-input" min="1" max="80" placeholder="e.g. 22" required>
-            <div class="group-size-notice" id="group-size-notice">
-              ℹ️ Note: Minimum booking is 15 guests (sleeps 33–34). Smaller groups are welcome to enquire, but date availability may be limited.
-            </div>
-          </div>
-
-          <!-- Message -->
-          <div class="form-group-full">
-            <label for="message" class="form-label">Tell us about your gathering</label>
-            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gathering, estimated guest count, or any package questions..."></textarea>
-          </div>
-
-          <!-- Submit -->
-          <div class="form-group-full form-submit-row">
-            <button type="submit" class="btn-sun" style="width: 100%;">
-              <span>Message Us For Your Gathering</span>
-            </button>
-            <p class="form-privacy-note">
-              🔒 We respect your privacy. Kathleen &amp; Joe will reply to your message directly.
-            </p>
-          </div>
-
+      <!-- Dedicated Post-Submission Thank You View -->
+      <div id="enquiry-success-view" class="enquiry-success-view" role="status" aria-live="polite" hidden>
+        <div class="success-icon-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
         </div>
-      </form>
-
-      <!-- Success Alert Message -->
-      <div class="form-success-banner" id="form-success-banner" role="alert">
-        <h4>Thank you! Your message has been sent.</h4>
-        <p>Kathleen and Joe will review your gathering details and reply to you directly within 24 hours.</p>
+        <h3 class="success-heading" id="success-heading">We've got your gathering details!</h3>
+        <p class="success-lead" id="success-lead">
+          Thank you for reaching out about your gathering. Kathleen or Joe will review your plans and reply to you personally within 24 hours.
+        </p>
+        <div class="success-next-card">
+          <span class="success-next-label">What Happens Next</span>
+          <p>
+            Need to chat sooner? You can also reach <a href="tel:+353872051463">Kathleen (087 205 1463)</a>, <a href="tel:+353863827017">Joe (086 382 7017)</a>, or <a href="mailto:info@galwayglamping.ie">info@galwayglamping.ie</a> directly.
+          </p>
+        </div>
+        <button type="button" class="btn-sun success-close-btn" id="enquiry-success-close">
+          Back to The Galway Courtyard
+        </button>
       </div>
     </div>
   </div>
 
   <!-- Main JavaScript Controller -->
-  <script src="assets/js/main.js?v=6.7"></script>
+  <script src="assets/js/main.js?v=6.8"></script>
 </body>
 </html>

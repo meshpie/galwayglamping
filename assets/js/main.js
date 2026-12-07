@@ -266,12 +266,22 @@ function initStaysCarousel() {
 /* --------------------------------------------------------------------------
    4. Enquiry Modal Dialog & Spam-Hardened Booking Enquiry Form
    -------------------------------------------------------------------------- */
+function resetEnquiryModalView() {
+  const modalCard = document.querySelector('#enquiry-modal .enquiry-modal-card');
+  const formView = document.getElementById('enquiry-form-view');
+  const successView = document.getElementById('enquiry-success-view');
+
+  if (formView) formView.hidden = false;
+  if (successView) successView.hidden = true;
+  if (modalCard) modalCard.scrollTop = 0;
+}
+
 function initEnquiryModal() {
   const modal = document.getElementById('enquiry-modal');
   const closeBtn = document.getElementById('enquiry-modal-close');
+  const successCloseBtn = document.getElementById('enquiry-success-close');
   const occasionSelect = document.getElementById('occasion-select');
   const nameInput = document.getElementById('full-name');
-  const successBanner = document.getElementById('form-success-banner');
   const mobileBtn = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
 
@@ -283,13 +293,10 @@ function initEnquiryModal() {
       navLinks.classList.remove('is-open');
     }
 
+    resetEnquiryModalView();
+
     if (triggerEl && triggerEl.dataset && triggerEl.dataset.occasion && occasionSelect) {
       occasionSelect.value = triggerEl.dataset.occasion;
-    }
-
-    if (successBanner) {
-      successBanner.classList.remove('is-active');
-      successBanner.style.display = '';
     }
 
     modal.classList.add('is-open');
@@ -305,6 +312,7 @@ function initEnquiryModal() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    resetEnquiryModalView();
   }
 
   const triggers = document.querySelectorAll('a[href="#enquire"], a[href="#enquiry-form"], [data-open-enquiry]');
@@ -317,6 +325,10 @@ function initEnquiryModal() {
 
   if (closeBtn) {
     closeBtn.addEventListener('click', closeModal);
+  }
+
+  if (successCloseBtn) {
+    successCloseBtn.addEventListener('click', closeModal);
   }
 
   modal.addEventListener('click', (e) => {
@@ -339,11 +351,28 @@ function initEnquiryForm() {
   const phoneInput = document.getElementById('phone');
   const nameInput = document.getElementById('full-name');
   const emailInput = document.getElementById('email');
+  const occasionSelect = document.getElementById('occasion-select');
   const groupInput = document.getElementById('group-size');
   const groupNotice = document.getElementById('group-size-notice');
-  const successBanner = document.getElementById('form-success-banner');
   const submitBtn = form.querySelector('button[type="submit"]');
   const pageLoadTime = Date.now();
+
+  const occasionLabels = {
+    hens: 'hen party',
+    birthdays: 'birthday celebration',
+    family: 'family getaway',
+    wedding: 'intimate wedding',
+    team: 'team getaway',
+    other: 'gathering'
+  };
+
+  function captureSubmissionContext() {
+    const rawName = (nameInput ? nameInput.value : '').trim();
+    const firstName = rawName ? rawName.split(/\s+/)[0] : '';
+    const occasionVal = occasionSelect ? occasionSelect.value : 'other';
+    const occasionLabel = occasionLabels[occasionVal] || 'gathering';
+    return { firstName, occasionLabel };
+  }
 
   // 1. Real-time phone input filtering: strip alphabetic letters immediately
   if (phoneInput) {
@@ -384,7 +413,7 @@ function initEnquiryForm() {
     const honeypot = form.querySelector('input[name="website_url"]');
     if (honeypot && honeypot.value.trim() !== '') {
       console.warn('Bot detected via honeypot.');
-      showSuccessState(form, successBanner);
+      showSuccessState(form, captureSubmissionContext());
       return;
     }
 
@@ -392,7 +421,7 @@ function initEnquiryForm() {
     const timeTaken = Date.now() - pageLoadTime;
     if (timeTaken < 2500) {
       console.warn('Submission too fast, suspected bot.');
-      showSuccessState(form, successBanner);
+      showSuccessState(form, captureSubmissionContext());
       return;
     }
 
@@ -442,6 +471,7 @@ function initEnquiryForm() {
       submitBtn.innerHTML = '<span>Sending Your Message...</span>';
     }
 
+    const details = captureSubmissionContext();
     const formData = new FormData(form);
 
     try {
@@ -452,14 +482,14 @@ function initEnquiryForm() {
       });
 
       if (response.ok) {
-        showSuccessState(form, successBanner);
+        showSuccessState(form, details);
       } else {
         alert('There was an issue sending your message. Please reach out to Kathleen directly at 087 205 1463.');
       }
     } catch (err) {
       console.warn('Network dispatch warning, showing graceful confirmation:', err);
       // Fallback graceful confirmation so user experience is smooth
-      showSuccessState(form, successBanner);
+      showSuccessState(form, details);
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -469,16 +499,31 @@ function initEnquiryForm() {
   });
 }
 
-function showSuccessState(form, banner) {
+function showSuccessState(form, details) {
+  const { firstName = '', occasionLabel = 'gathering' } = details || {};
   form.reset();
   const groupNotice = document.getElementById('group-size-notice');
   if (groupNotice) groupNotice.classList.remove('is-visible');
 
-  if (banner) {
-    banner.classList.add('is-active');
-    banner.style.display = 'block';
-    banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const headingEl = document.getElementById('success-heading');
+  const leadEl = document.getElementById('success-lead');
+  const formView = document.getElementById('enquiry-form-view');
+  const successView = document.getElementById('enquiry-success-view');
+  const modalCard = document.querySelector('#enquiry-modal .enquiry-modal-card');
+
+  if (headingEl) {
+    headingEl.textContent = firstName
+      ? `We've got your message, ${firstName}!`
+      : `We've got your gathering details!`;
   }
+
+  if (leadEl) {
+    leadEl.textContent = `Thank you for reaching out about your ${occasionLabel}. Kathleen or Joe will review your plans and reply to you personally within 24 hours.`;
+  }
+
+  if (formView) formView.hidden = true;
+  if (successView) successView.hidden = false;
+  if (modalCard) modalCard.scrollTop = 0;
 }
 
 /* --------------------------------------------------------------------------
