@@ -388,15 +388,40 @@ function initEnquiryForm() {
     }
 
     const formData = new FormData(form);
+    const guestEmail = (formData.get('email') || '').toString().trim();
+
+    const formSubmitPayload = {
+      name: (formData.get('name') || '').toString().trim(),
+      email: guestEmail,
+      phone: (formData.get('phone') || '').toString().trim(),
+      occasion: (formData.get('occasion') || '').toString().trim(),
+      dates: (formData.get('dates') || '').toString().trim(),
+      group_size: (formData.get('group_size') || '').toString().trim(),
+      message: (formData.get('message') || '').toString().trim(),
+      _cc: 'info@galwayglamping.ie,info@thegalwaycourtyard.ie',
+      _subject: 'New Gathering Enquiry — The Galway Courtyard',
+      _replyto: guestEmail,
+      _template: 'table'
+    };
 
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
-      });
+      const [netlifyResult] = await Promise.allSettled([
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
+        }),
+        fetch('https://formsubmit.co/ajax/manish0319@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(formSubmitPayload)
+        })
+      ]);
 
-      if (response.ok) {
+      if (netlifyResult.status === 'fulfilled' && netlifyResult.value.ok) {
         showSuccessState(form, successBanner);
       } else {
         alert('There was an issue sending your message. Please reach out to Kathleen directly at 087 205 1463.');
