@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6.8">
+  <link rel="stylesheet" href="assets/css/style.css?v=6.9">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -1845,7 +1845,13 @@
 
       <div class="footer-bottom">
         <div>
-          © 2026 The Galway Courtyard. All rights reserved.
+          © 2026 The Galway Courtyard. All rights reserved. Business registration details available on request.
+        </div>
+        <div class="footer-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="booking-policy.html">Booking &amp; Cancellation Policy</a>
+          <button type="button" id="open-cookie-prefs" class="footer-cookie-btn">Cookie Preferences</button>
         </div>
         <div>
           Exclusive Hire Venue · Minimum 15 Guests · Sleeps 33–34
@@ -1935,13 +1941,23 @@
               <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gathering, estimated guest count, or any package questions..."></textarea>
             </div>
 
+            <!-- Marketing Opt-in (Explicit Unchecked) -->
+            <div class="form-group-full checkbox-row">
+              <label class="custom-checkbox" for="marketing-optin">
+                <input type="checkbox" id="marketing-optin" name="marketing_optin" value="yes">
+                <span>I'd like to receive seasonal availability updates and venue news from The Galway Courtyard (optional).</span>
+              </label>
+            </div>
+
             <!-- Submit -->
             <div class="form-group-full form-submit-row">
               <button type="submit" class="btn-sun" style="width: 100%;">
                 <span>Message Us For Your Gathering</span>
               </button>
               <p class="form-privacy-note">
-                🔒 We respect your privacy. Kathleen &amp; Joe will reply to your message directly.
+                🔒 We respect your privacy. Kathleen &amp; Joe will reply to your message directly. Read our
+                <a href="privacy-policy.html">Privacy Policy</a> and
+                <a href="booking-policy.html">Booking &amp; Cancellation Policy</a>.
               </p>
             </div>
 
@@ -1973,7 +1989,19 @@
     </div>
   </div>
 
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-consent-banner" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+    <p>
+      We use essential storage to remember your preferences and keep enquiry forms reliable. No advertising or tracking cookies are loaded without your consent. Read our
+      <a href="privacy-policy.html">Privacy Policy</a>.
+    </p>
+    <div class="cookie-banner-actions">
+      <button type="button" id="cookie-accept-btn" class="cookie-consent-btn">Accept</button>
+      <button type="button" id="cookie-reject-btn" class="cookie-consent-btn">Reject</button>
+    </div>
+  </div>
+
   <!-- Main JavaScript Controller -->
-  <script src="assets/js/main.js?v=6.8"></script>
+  <script src="assets/js/main.js?v=6.9"></script>
 </body>
 </html>

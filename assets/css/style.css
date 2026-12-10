@@ -32,7 +32,7 @@
   /* Text & Border Tokens */
   --color-text-main: #241A23;
   --color-text-muted: #665964;
-  --color-text-soft: #8E808C;
+  --color-text-soft: #6E616C;
   --color-text-inverse: #FFF9F6;
   --color-text-inverse-muted: #D8CBD6;
   
@@ -2614,10 +2614,23 @@ button, input, select, textarea {
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-  outline: none;
   border-color: var(--color-plum);
   background: var(--color-surface-white);
-  box-shadow: 0 0 0 3px rgba(58, 24, 56, 0.1);
+  box-shadow: 0 0 0 3px rgba(58, 24, 56, 0.14);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: var(--color-sun);
 }
 
 .form-textarea {
@@ -2718,10 +2731,17 @@ button, input, select, textarea {
 }
 
 .form-privacy-note {
-  font-size: 0.78rem;
-  color: var(--color-text-soft);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
   margin-top: 12px;
   text-align: center;
+  line-height: 1.5;
+}
+
+.form-privacy-note a {
+  color: var(--color-plum);
+  text-decoration: underline;
+  font-weight: 600;
 }
 
 /* Success Alert Modal */
@@ -2815,6 +2835,86 @@ button, input, select, textarea {
   gap: 16px;
   font-size: 0.85rem;
   color: var(--color-text-inverse-muted);
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-legal-links a,
+.footer-cookie-btn {
+  color: var(--color-sun);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-legal-links a:hover,
+.footer-cookie-btn:hover {
+  color: #fff;
+}
+
+/* Cookie Consent Banner */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  max-width: 440px;
+  background: var(--color-surface-white);
+  color: var(--color-text-main);
+  border: 2px solid var(--color-plum);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-lg);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.cookie-banner p a {
+  color: var(--color-plum);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cookie-consent-btn {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-plum);
+  background: var(--color-plum);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.cookie-consent-btn:hover {
+  background: var(--color-plum-light);
+  border-color: var(--color-plum-light);
 }
 
 /* Mobile Sticky Bar */

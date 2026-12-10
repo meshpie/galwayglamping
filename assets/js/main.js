@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEstateGallery();
   initLuxuryHeroCheckin();
   initSmoothScroll();
+  initCookieConsent();
 });
 
 /* --------------------------------------------------------------------------
@@ -56,6 +57,15 @@ function initHeader() {
           mobileBtn.setAttribute('aria-expanded', 'false');
           navLinks.classList.remove('is-open');
         });
+      });
+
+      // Close mobile menu on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          navLinks.classList.remove('is-open');
+          mobileBtn.focus();
+        }
       });
     }
   }
@@ -709,5 +719,38 @@ function initEstateGallery() {
         prevPhoto();
       }
     }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cookie Consent Banner & Footer Preferences Trigger
+   -------------------------------------------------------------------------- */
+function initCookieConsent() {
+  const banner = document.getElementById('cookie-consent-banner');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const rejectBtn = document.getElementById('cookie-reject-btn');
+  const reopenBtn = document.getElementById('open-cookie-prefs');
+  if (!banner) return;
+
+  const setChoice = (choice) => {
+    try { localStorage.setItem('galway_cookie_consent', choice); } catch (err) {}
+    banner.hidden = true;
+  };
+
+  if (acceptBtn) acceptBtn.addEventListener('click', () => setChoice('accepted'));
+  if (rejectBtn) rejectBtn.addEventListener('click', () => setChoice('rejected'));
+  if (reopenBtn) {
+    reopenBtn.addEventListener('click', () => {
+      banner.hidden = false;
+      if (acceptBtn) acceptBtn.focus();
+    });
+  }
+
+  try {
+    if (!localStorage.getItem('galway_cookie_consent')) {
+      banner.hidden = false;
+    }
+  } catch (err) {
+    banner.hidden = false;
   }
 }
